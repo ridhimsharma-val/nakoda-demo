@@ -93,61 +93,64 @@ export function ExploreCollectionSection() {
           </p>
         </div>
 
-        {/* Refined editorial gallery grid (2 col mobile, 3-4 col desktop) — strictly NO Add to Cart */}
-        <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3 xl:grid-cols-4">
+        {/* Refined editorial gallery grid (2 col mobile, 3-4 col desktop) — translucent frosted framing */}
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {FINE_JEWELLERY_LOOKBOOK.map((piece) => (
-            <article key={piece.id} className="group flex flex-col">
+            <article
+              key={piece.id}
+              className="group flex flex-col rounded-md border border-white/12 bg-[#09292E]/45 p-3.5 backdrop-blur-sm transition-colors duration-200 hover:border-[#D4B675]/40"
+            >
               <button
                 type="button"
                 onClick={() => setSelectedPiece(piece)}
-                className="flex h-full cursor-pointer flex-col text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675]"
+                className="flex h-full cursor-pointer flex-col justify-between text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675]"
               >
-                <div className="aspect-[3/4] w-full overflow-hidden rounded-[2px] border border-white/[0.14] bg-[#0E3E45]">
-                  <img
-                    src={piece.image}
-                    alt={`${piece.title} — ${piece.weightLabel} · ${piece.purity}`}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
+                <div>
+                  <div className="aspect-[3/4] w-full overflow-hidden rounded-[4px] bg-[#07262B]">
+                    <img
+                      src={piece.image}
+                      alt={`${piece.title} — ${piece.weightLabel} · ${piece.purity}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  </div>
 
-                <div className="mt-3.5 flex flex-1 flex-col justify-between border-b border-white/[0.14] pb-4">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10px] uppercase tracking-[0.13em] text-[#F4F3EF]/55 sm:text-[10.5px]">
+                  <div className="mt-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 font-sans text-[10px] uppercase tracking-[0.12em] text-[#F4F3EF]/60 sm:text-[10.5px]">
                       <span className="tabular-nums">Net Wt: {piece.netWeight}</span>
                       <span>{piece.purity}</span>
                     </div>
-                    <h3 className="font-display mt-1.5 text-[17px] font-normal leading-snug text-[#F4F3EF] transition-colors group-hover:text-[#D4B675] sm:text-[20px]">
+                    <h3 className="mt-1.5 min-h-[3rem] font-sans text-[14.5px] font-medium leading-snug text-white transition-colors group-hover:text-[#D4B675] sm:text-[15.5px]">
                       {piece.title}
                     </h3>
                   </div>
-
-                  <span className="eyebrow mt-3 inline-flex items-center gap-1.5 text-[9.5px] text-[#F4F3EF]/62 transition-colors group-hover:text-[#D4B675] sm:text-[10px]">
-                    <span>VIEW &amp; INQUIRE</span>
-                    <ArrowRight size={12} strokeWidth={1.25} />
-                  </span>
                 </div>
+
+                <span className="mt-3 inline-flex items-center gap-1.5 border-t border-white/10 pt-3 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[#F4F3EF]/72 transition-colors group-hover:text-[#D4B675]">
+                  <span>VIEW &amp; INQUIRE</span>
+                  <ArrowRight size={12} strokeWidth={1.25} />
+                </span>
               </button>
             </article>
           ))}
 
-          {/* Quiet 8th editorial cell completing 4x2 grid rhythm on xl viewports */}
-          <div className="col-span-2 flex flex-col justify-between rounded-[2px] border border-white/[0.14] p-7 lg:col-span-1">
+          {/* Matching 8th frosted-teal showroom viewing card */}
+          <div className="col-span-2 flex flex-col justify-between rounded-md border border-white/12 bg-[#09292E]/45 p-6 backdrop-blur-sm lg:col-span-1">
             <div>
               <p className="eyebrow text-[#D4B675]">SHOWROOM VIEWING</p>
-              <h3 className="font-display mt-4 text-[26px] font-normal leading-snug text-[#F4F3EF]">
+              <h3 className="font-sans mt-4 text-[20px] font-semibold leading-snug text-white">
                 Private Appointments &amp; Custom Weights
               </h3>
-              <p className="mt-3 text-[13.5px] font-light leading-relaxed text-[#F4F3EF]/70">
+              <p className="mt-3 font-sans text-[13.5px] font-light leading-relaxed text-[#F4F3EF]/74">
                 Every fine jewellery piece is crafted in small batches and reserved in person at our
                 flagship desk with full BIS 916 assay documentation.
               </p>
             </div>
             <a
               href="#visit-store"
-              className="eyebrow mt-8 inline-flex w-fit items-center gap-2 border-b border-[#D4B675] pb-1 text-[#D4B675] transition-opacity hover:opacity-80"
+              className="mt-8 inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#D4B675] px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B2428] transition-colors hover:bg-[#E1C688]"
             >
-              <span>VISIT OUR STORE</span>
+              <span>BOOK PRIVATE VIEWING</span>
               <ArrowRight size={13} strokeWidth={1.25} />
             </a>
           </div>

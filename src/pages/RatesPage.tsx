@@ -160,12 +160,15 @@ export function RatesPage() {
           </div>
         </div>
 
-        {/* Main Split Layout — open hairline tables + side panel (NO heavy inner boxes) */}
-        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+        {/* Main Split Layout — Frosted-teal panels over real silk backdrop */}
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left: Hairline Tables */}
-          <div className="space-y-12 lg:col-span-8">
+          <div className="space-y-6 lg:col-span-8">
             {/* Benchmarks */}
-            <section aria-labelledby="benchmarks-heading">
+            <section
+              aria-labelledby="benchmarks-heading"
+              className="rounded-md border border-white/15 bg-[#08272C]/58 p-5 backdrop-blur-md sm:p-7"
+            >
               <p id="benchmarks-heading" className="eyebrow mb-4 text-[#D4B675]">
                 Spot Benchmarks · Per Gram
               </p>
@@ -184,17 +187,17 @@ export function RatesPage() {
                     {benchmarkRows.map((row) => (
                       <tr key={row.name} className="transition-colors hover:bg-white/[0.025]">
                         <td className="py-4 pr-4">
-                          <p className="font-display text-[20px] font-normal text-[#F4F3EF]">
+                          <p className="font-sans text-[16px] font-semibold text-white">
                             {row.name}
                           </p>
-                          <p className="mt-0.5 text-[11px] font-light text-[#F4F3EF]/52">
+                          <p className="mt-0.5 font-sans text-[11px] font-light text-[#F4F3EF]/58">
                             {row.note}
                           </p>
                         </td>
-                        <td className="tabular-nums py-4 px-4 text-right text-[16px] font-medium text-[#F4F3EF]">
+                        <td className="py-4 px-4 text-right font-sans text-[16px] font-semibold tabular-nums tracking-tight text-white">
                           {formatINR(row.buy, row.decimals)}/g
                         </td>
-                        <td className="tabular-nums py-4 px-4 text-right text-[15px] font-light text-[#F4F3EF]/78">
+                        <td className="py-4 px-4 text-right font-sans text-[15px] font-medium tabular-nums tracking-tight text-[#F4F3EF]/85">
                           {formatINR(row.buyback, row.decimals)}/g
                         </td>
                         <td className="py-4 pl-4 text-right">
@@ -208,7 +211,10 @@ export function RatesPage() {
             </section>
 
             {/* CertiCard Unit Prices */}
-            <section aria-labelledby="units-heading">
+            <section
+              aria-labelledby="units-heading"
+              className="rounded-md border border-white/15 bg-[#08272C]/58 p-5 backdrop-blur-md sm:p-7"
+            >
               <div className="mb-4 flex items-baseline justify-between gap-4">
                 <p id="units-heading" className="eyebrow text-[#D4B675]">
                   CertiCard Coins &amp; Bars · Total Payable
@@ -234,19 +240,19 @@ export function RatesPage() {
                       >
                         <td className="py-4 pr-4">
                           <Link to={`/coins/${product.id}`} className="block">
-                            <p className="font-display text-[19px] font-normal text-[#F4F3EF] transition-colors group-hover:text-[#D4B675]">
+                            <p className="font-sans text-[15px] font-semibold text-white transition-colors group-hover:text-[#D4B675]">
                               {product.shortLabel} · {product.defaultPurity}
                             </p>
-                            <p className="tabular-nums mt-0.5 text-[11px] font-light text-[#F4F3EF]/52">
+                            <p className="tabular-nums mt-0.5 font-sans text-[11px] font-light text-[#F4F3EF]/58">
                               Metal {formatINR(breakdown.baseGoldValue)} + Making{' '}
                               {formatINR(breakdown.makingCharge)} + GST {formatINR(breakdown.gst)}
                             </p>
                           </Link>
                         </td>
-                        <td className="tabular-nums py-4 px-4 text-right text-[16px] font-medium text-[#F4F3EF]">
+                        <td className="py-4 px-4 text-right font-sans text-[16px] font-semibold tabular-nums tracking-tight text-white">
                           {formatINR(breakdown.total)}
                         </td>
-                        <td className="tabular-nums py-4 px-4 text-right text-[15px] font-light text-[#F4F3EF]/78">
+                        <td className="py-4 px-4 text-right font-sans text-[15px] font-medium tabular-nums tracking-tight text-[#F4F3EF]/85">
                           {formatINR(breakdown.buybackTotal)}
                         </td>
                         <td className="py-4 pl-4 text-right">
@@ -261,9 +267,9 @@ export function RatesPage() {
           </div>
 
           {/* Right: Rate Alerts & Bullion Notes */}
-          <aside className="border-t border-white/[0.14] pt-10 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+          <aside className="rounded-md border border-white/15 bg-[#08272C]/60 p-6 backdrop-blur-md sm:p-7 lg:col-span-4 lg:self-start">
             <p className="eyebrow text-[#D4B675]">Rate Alerts &amp; Bullion Notes</p>
-            <h2 className="font-display mt-3 text-[28px] font-normal leading-snug text-[#F4F3EF]">
+            <h2 className="font-display mt-3 text-[26px] font-normal leading-snug text-[#F4F3EF]">
               Stay ahead of every tick.
             </h2>
             <p className="mt-2.5 text-[13.5px] font-light leading-relaxed text-[#F4F3EF]/70">

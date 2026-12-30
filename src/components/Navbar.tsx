@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Search,
-  Shield,
+  User,
   ShoppingBag,
   Home,
   Coins,
@@ -64,7 +64,7 @@ export function Navbar({ cartCount, activeSection, onOpenSearch, onOpenCart }: N
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-white/[0.14] bg-[#0E3E45]/75 backdrop-blur-md">
+      <header className="sticky top-0 z-40 w-full border-b border-white/[0.14] bg-[#07262B]/72 backdrop-blur-md">
         <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[76px] lg:px-10">
           {/* Left: Text-only wordmark (no icon) */}
           <button
@@ -84,8 +84,8 @@ export function Navbar({ cartCount, activeSection, onOpenSearch, onOpenCart }: N
           <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
             {DESKTOP_NAV.map((item) => {
               const active = isNavActive(item);
-              const className = `eyebrow relative whitespace-nowrap py-2 transition-colors duration-200 focus:outline-none ${
-                active ? 'text-[#D4B675]' : 'text-[#F4F3EF]/78 hover:text-[#F4F3EF]'
+              const className = `eyebrow relative whitespace-nowrap leading-normal py-1.5 transition-colors duration-200 focus:outline-none ${
+                active ? 'text-[#D4B675]' : 'text-[#F4F3EF]/82 hover:text-[#F4F3EF]'
               }`;
 
               const underline = active ? (
@@ -132,14 +132,14 @@ export function Navbar({ cartCount, activeSection, onOpenSearch, onOpenCart }: N
             <Link
               to="/admin"
               aria-label="Admin console"
-              title="Admin Console"
+              title="Owner Admin Console"
               className={`flex h-9 w-9 items-center justify-center rounded-[2px] transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675] ${
                 location.pathname === '/admin'
                   ? 'text-[#D4B675]'
-                  : 'text-[#F4F3EF]/80 hover:bg-white/[0.06] hover:text-[#F4F3EF]'
+                  : 'text-[#F4F3EF]/82 hover:bg-white/[0.06] hover:text-[#F4F3EF]'
               }`}
             >
-              <Shield size={17} strokeWidth={1.25} />
+              <User size={18} strokeWidth={1.25} />
             </Link>
 
             <span aria-hidden="true" className="hidden h-4 w-px bg-white/[0.14] sm:inline-block" />

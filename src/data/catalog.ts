@@ -30,6 +30,7 @@ export interface BullionProduct {
   category: ProductCategory;
   title: string;
   shortLabel: string;
+  featuredDefault: boolean;
   defaultWeight: WeightGrams;
   defaultPurity: PurityCode;
   availablePurities: PurityCode[];
@@ -60,8 +61,9 @@ export const BULLION_PRODUCTS: BullionProduct[] = [
     id: '1g-gold-coin-999',
     sku: 'NC-COIN-1G-999',
     category: 'coin',
-    title: '1g Gold Coin (999.9)',
+    title: '1g Nakoda Gold Coin (999.9)',
     shortLabel: '1g Coin',
+    featuredDefault: false,
     defaultWeight: 1,
     defaultPurity: '999.9',
     availablePurities: ['999.9', '995'],
@@ -83,8 +85,9 @@ export const BULLION_PRODUCTS: BullionProduct[] = [
     id: '2g-gold-coin-995',
     sku: 'NC-COIN-2G-995',
     category: 'coin',
-    title: '2g Gold Coin (995)',
+    title: '2g Nakoda Gold Coin (995)',
     shortLabel: '2g Coin',
+    featuredDefault: true,
     defaultWeight: 2,
     defaultPurity: '995',
     availablePurities: ['995', '999.9'],
@@ -106,8 +109,9 @@ export const BULLION_PRODUCTS: BullionProduct[] = [
     id: '2g-gold-bar-999',
     sku: 'NC-BAR-2G-999',
     category: 'bar',
-    title: '2g Gold Bar (999)',
+    title: '2g Nakoda Gold Bar (999)',
     shortLabel: '2g Bar',
+    featuredDefault: true,
     defaultWeight: 2,
     defaultPurity: '999',
     availablePurities: ['999', '995'],
@@ -129,8 +133,9 @@ export const BULLION_PRODUCTS: BullionProduct[] = [
     id: '5g-gold-coin-999',
     sku: 'NC-COIN-5G-999',
     category: 'coin',
-    title: '5g Gold Coin (999.9)',
+    title: '5g Nakoda Gold Coin (999.9)',
     shortLabel: '5g Coin',
+    featuredDefault: true,
     defaultWeight: 5,
     defaultPurity: '999.9',
     availablePurities: ['999.9', '995'],
@@ -152,8 +157,9 @@ export const BULLION_PRODUCTS: BullionProduct[] = [
     id: '10g-gold-bar-999',
     sku: 'NC-BAR-10G-999',
     category: 'bar',
-    title: '10g Gold Bar (999.9)',
+    title: '10g Nakoda Gold Bar (999.9)',
     shortLabel: '10g Bar',
+    featuredDefault: true,
     defaultWeight: 10,
     defaultPurity: '999.9',
     availablePurities: ['999.9', '995'],
@@ -175,8 +181,9 @@ export const BULLION_PRODUCTS: BullionProduct[] = [
     id: '20g-gold-bar-999',
     sku: 'NC-BAR-20G-999',
     category: 'bar',
-    title: '20g Gold Bar (999.9)',
+    title: '20g Nakoda Gold Bar (999.9)',
     shortLabel: '20g Bar',
+    featuredDefault: false,
     defaultWeight: 20,
     defaultPurity: '999.9',
     availablePurities: ['999.9', '995'],

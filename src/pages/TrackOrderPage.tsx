@@ -363,15 +363,15 @@ export function TrackOrderPage() {
                           className="h-[58px] w-[92px] shrink-0 rounded-[2px] object-cover"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="font-display text-[19px] font-normal text-[#F4F3EF]">
+                          <p className="font-sans text-[15px] font-semibold text-white">
                             {item.title}
                           </p>
-                          <p className="tabular-nums mt-0.5 text-[11px] uppercase tracking-[0.12em] text-[#F4F3EF]/56">
+                          <p className="tabular-nums mt-0.5 font-sans text-[11px] uppercase tracking-[0.12em] text-[#F4F3EF]/58">
                             Qty {item.quantity} · {item.weight * item.quantity}g ·{' '}
                             {item.purityCode} Fine · {formatINR(item.ratePerGram)}/g locked
                           </p>
                         </div>
-                        <span className="tabular-nums shrink-0 text-[15px] font-medium text-[#F4F3EF]">
+                        <span className="shrink-0 font-sans text-[15px] font-semibold tabular-nums tracking-tight text-white">
                           {formatINR(item.lineTotal)}
                         </span>
                       </li>
@@ -399,7 +399,7 @@ export function TrackOrderPage() {
                     </div>
                     <div className="flex items-baseline justify-between border-t border-white/[0.14] pt-3.5">
                       <span className="eyebrow text-[#F4F3EF]/80">Total Payable</span>
-                      <span className="tabular-nums font-display text-[26px] font-semibold text-[#F4F3EF]">
+                      <span className="font-sans text-[24px] font-bold tabular-nums tracking-tight text-white">
                         {formatINR(activeOrder.totals.total)}
                       </span>
                     </div>
@@ -468,9 +468,9 @@ export function TrackOrderPage() {
               <aside className="border-t border-white/[0.14] pt-10 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
                 <p className="eyebrow text-[#D4B675]">Latest Status Update</p>
 
-                <div className="mt-4 rounded-[2px] border border-white/[0.14] bg-[#0E3E45]/45 p-5">
+                <div className="mt-4 rounded-md border border-white/15 bg-[#08272C]/60 p-5 backdrop-blur-md">
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="font-display text-[24px] font-normal text-[#F4F3EF]">
+                    <h3 className="font-sans text-[20px] font-semibold text-white">
                       {activeOrder.status}
                     </h3>
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 live-dot" />

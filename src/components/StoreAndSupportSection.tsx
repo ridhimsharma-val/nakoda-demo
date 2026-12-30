@@ -72,16 +72,13 @@ export function StoreAndSupportSection() {
 
   return (
     <>
-      <section
-        id="visit-store"
-        className="scroll-mt-24 py-20 sm:py-24 lg:py-28"
-      >
+      <section id="visit-store" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-0">
-            {/* Left Column: Visit Our Store */}
-            <div className="lg:col-span-6 lg:pr-14">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* Left Column: Visit Our Store (Frosted-Teal Panel) */}
+            <div className="rounded-md border border-white/15 bg-[#08272C]/60 p-6 backdrop-blur-md sm:p-8 lg:col-span-6">
               <p className="eyebrow font-medium text-[#D4B675]">FLAGSHIP SHOWROOM</p>
-              <h2 className="font-display mt-3 text-[clamp(1.9rem,3.3vw,2.75rem)] font-normal leading-[1.1] text-[#F4F3EF]">
+              <h2 className="font-display mt-3 text-3xl font-normal leading-[1.15] text-[#F4F3EF]">
                 {STORE_CONFIG.showroomHeading}
               </h2>
               <p className="mt-4 max-w-[46ch] text-[14px] font-light leading-relaxed text-[#F4F3EF]/72">
@@ -177,10 +174,10 @@ export function StoreAndSupportSection() {
               </div>
             </div>
 
-            {/* Right Column: Customer Support & Complaints */}
-            <div className="border-t border-white/[0.14] pt-12 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+            {/* Right Column: Customer Support & Complaints (Frosted-Teal Panel) */}
+            <div className="rounded-md border border-white/15 bg-[#08272C]/60 p-6 backdrop-blur-md sm:p-8 lg:col-span-6">
               <p className="eyebrow font-medium text-[#D4B675]">CUSTOMER CARE DESK</p>
-              <h2 className="font-display mt-3 text-[clamp(1.9rem,3.3vw,2.75rem)] font-normal leading-[1.1] text-[#F4F3EF]">
+              <h2 className="font-display mt-3 text-3xl font-normal leading-[1.15] text-[#F4F3EF]">
                 Customer Support &amp; Complaints
               </h2>
               <p className="mt-4 max-w-[48ch] text-[14px] font-light leading-relaxed text-[#F4F3EF]/72">
@@ -194,7 +191,7 @@ export function StoreAndSupportSection() {
                     <Check size={13} strokeWidth={1.5} />
                     <span>Ticket Logged</span>
                   </span>
-                  <h3 className="font-display mt-4 text-[26px] font-normal text-[#F4F3EF]">
+                  <h3 className="mt-4 font-sans text-[22px] font-semibold text-white">
                     Complaint registered successfully.
                   </h3>
                   <p className="mt-2 text-[13.5px] font-light leading-relaxed text-[#F4F3EF]/74">
@@ -333,7 +330,7 @@ export function StoreAndSupportSection() {
       </section>
 
       {/* Minimal Luxury Footer */}
-      <footer className="border-t border-white/[0.14] bg-[#0E3E45]/55 py-10">
+      <footer className="border-t border-white/15 bg-[#07262B]/72 py-10 backdrop-blur-md">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col items-start justify-between gap-6 border-b border-white/[0.12] pb-8 md:flex-row md:items-center">
             <div>

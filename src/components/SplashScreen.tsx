@@ -44,8 +44,14 @@ export function SplashScreen({ visible, onComplete }: SplashScreenProps) {
           exit={{ opacity: 0, transition: { duration: 0.45, ease: EASE_OUT_LUXE } }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden"
         >
-          {/* Fullscreen silk-teal backdrop */}
-          <div className="silk-backdrop absolute inset-0" />
+          {/* Fullscreen real silk-teal backdrop */}
+          <img
+            src="/assets/silk-bg.png"
+            alt=""
+            draggable={false}
+            className="absolute inset-0 h-full w-full scale-[1.18] object-cover object-[20%_20%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#07262B]/72 via-[#0B333A]/48 to-[#07262B]/60" />
           <div className="silk-noise absolute inset-0" />
 
           {/* Centered minimalist lockup */}

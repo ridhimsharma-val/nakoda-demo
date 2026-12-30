@@ -1,16 +1,15 @@
 export function SilkBackdrop() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div className="silk-backdrop absolute inset-0" />
-      <div className="silk-noise absolute inset-0" />
-      {/* Very soft edge vignette keeping central satin folds luminous */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 92% 86% at 50% 45%, transparent 58%, rgba(8, 36, 40, 0.22) 100%)',
-        }}
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#07262B]">
+      <img
+        src="/assets/silk-bg.png"
+        alt=""
+        draggable={false}
+        className="h-full w-full scale-[1.18] object-cover object-[20%_20%]"
       />
+      {/* Subtle dark-teal vignette keeping white & gold typography razor-sharp while silk folds stay visible */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#07262B]/70 via-[#0B333A]/35 to-[#07262B]/45" />
+      <div className="silk-noise absolute inset-0" />
     </div>
   );
 }

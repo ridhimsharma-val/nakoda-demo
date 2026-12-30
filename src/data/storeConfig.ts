@@ -7,7 +7,7 @@ export const STORE_CONFIG = {
   parentBrand: 'Nakoda Bullion',
   showroomHeading: 'Visit Our Store — Nakoda Coins & Bullion',
   addressLines: [
-    'Nakoda Bullion Flagship Showroom (Address Placeholder)',
+    'Nakoda Bullion Flagship Showroom',
     'Zaveri Bazaar Bullion District, Kalbadevi',
     'Mumbai, Maharashtra 400002',
   ],

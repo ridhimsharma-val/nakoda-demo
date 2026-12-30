@@ -220,13 +220,13 @@ export function CheckoutPage() {
             <dl className="mt-9 grid grid-cols-1 gap-x-8 gap-y-5 border-y border-white/[0.14] py-7 sm:grid-cols-2">
               <div>
                 <dt className="eyebrow text-[10px] text-[#F4F3EF]/52">Order ID</dt>
-                <dd className="tabular-nums font-display mt-1 text-[24px] text-[#D4B675]">
+                <dd className="mt-1 font-sans text-[22px] font-semibold tabular-nums tracking-tight text-[#D4B675]">
                   {confirmedOrder.id}
                 </dd>
               </div>
               <div>
                 <dt className="eyebrow text-[10px] text-[#F4F3EF]/52">Total Payable</dt>
-                <dd className="tabular-nums font-display mt-1 text-[24px] text-[#F4F3EF]">
+                <dd className="mt-1 font-sans text-[22px] font-semibold tabular-nums tracking-tight text-white">
                   {formatINR(confirmedOrder.totals.total)}
                 </dd>
               </div>
@@ -596,9 +596,9 @@ export function CheckoutPage() {
             </section>
           </div>
 
-          {/* Right Column: Order Summary */}
-          <aside className="border-t border-white/[0.14] pt-10 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-            <div className="lg:sticky lg:top-[128px]">
+          {/* Right Column: Frosted-Teal Order Summary */}
+          <aside className="lg:col-span-5">
+            <div className="rounded-md border border-white/15 bg-[#08272C]/60 p-6 backdrop-blur-md sm:p-7 lg:sticky lg:top-[128px]">
               {/* Live Rate Lock Timer Bar */}
               <div
                 className={`mb-7 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border px-4 py-3 ${
@@ -660,7 +660,7 @@ export function CheckoutPage() {
                         {formatINR(item.ratePerGram)}/g
                       </p>
                     </div>
-                    <span className="tabular-nums shrink-0 text-[13.5px] font-medium text-[#F4F3EF]">
+                    <span className="shrink-0 font-sans text-[13.5px] font-semibold tabular-nums tracking-tight text-white">
                       {formatINR(item.lineTotal)}
                     </span>
                   </li>
@@ -695,7 +695,7 @@ export function CheckoutPage() {
 
               <div className="flex items-baseline justify-between py-5">
                 <span className="eyebrow text-[#F4F3EF]/80">Total Payable</span>
-                <span className="tabular-nums font-display text-[30px] font-semibold text-[#F4F3EF]">
+                <span className="font-sans text-[28px] font-bold tabular-nums tracking-tight text-white">
                   {formatINR(lockedSummary.total)}
                 </span>
               </div>

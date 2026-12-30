@@ -25,33 +25,30 @@ const PILLARS = [
 
 export function TrustPurityStrip() {
   return (
-    <section
-      aria-label="Purity and trust standards"
-      className="border-y border-white/[0.14] bg-[#0E3E45]/28"
-    >
+    <section aria-label="Purity and trust standards" className="py-12 sm:py-16">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 divide-y divide-white/[0.14] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-          {PILLARS.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className={`py-8 sm:px-6 lg:px-8 ${idx === 0 ? 'lg:pl-0' : ''} ${
-                  idx === PILLARS.length - 1 ? 'lg:pr-0' : ''
-                } ${idx >= 2 ? 'sm:border-t sm:border-white/[0.14] lg:border-t-0' : ''} ${
-                  idx % 2 === 1 ? 'sm:border-l sm:border-white/[0.14] lg:border-l' : ''
-                }`}
-              >
-                <Icon size={20} strokeWidth={1.25} className="text-[#D4B675]" />
-                <h3 className="font-display mt-4 text-[21px] font-normal leading-snug text-[#F4F3EF]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 max-w-[30ch] text-[13px] font-light leading-relaxed text-[#F4F3EF]/66">
-                  {item.copy}
-                </p>
-              </div>
-            );
-          })}
+        <div className="rounded-md border border-white/15 bg-[#08272C]/55 backdrop-blur-md">
+          <div className="grid grid-cols-1 divide-y divide-white/12 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            {PILLARS.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className={`p-7 lg:p-8 ${
+                    idx >= 2 ? 'sm:border-t sm:border-white/12 lg:border-t-0' : ''
+                  } ${idx % 2 === 1 ? 'sm:border-l sm:border-white/12 lg:border-l' : ''}`}
+                >
+                  <Icon size={20} strokeWidth={1.25} className="text-[#D4B675]" />
+                  <h3 className="mt-4 font-sans text-[15px] font-semibold leading-snug text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 font-sans text-[12.5px] font-light leading-relaxed text-[#F4F3EF]/70">
+                    {item.copy}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

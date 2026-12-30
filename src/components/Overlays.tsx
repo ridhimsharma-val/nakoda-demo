@@ -142,7 +142,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                             {entry.meta}
                           </p>
                         </div>
-                        <span className="tabular-nums shrink-0 text-[12.5px] text-[#F4F3EF]/82">
+                        <span className="shrink-0 font-sans text-[12.5px] font-semibold tabular-nums tracking-tight text-white">
                           {entry.price}
                         </span>
                       </button>
@@ -378,7 +378,7 @@ function CartInner({
                         <Plus size={12} strokeWidth={1.25} />
                       </button>
                     </div>
-                    <span className="tabular-nums text-[14px] font-medium text-[#F4F3EF]">
+                    <span className="font-sans text-[14px] font-semibold tabular-nums tracking-tight text-white">
                       {formatINR(item.lineTotal)}
                     </span>
                   </div>
@@ -413,7 +413,7 @@ function CartInner({
 
           <div className="flex items-baseline justify-between border-t border-white/[0.1] pt-3.5">
             <span className="eyebrow text-[#F4F3EF]/78">Total Payable</span>
-            <span className="tabular-nums font-display text-[26px] font-semibold text-[#F4F3EF]">
+            <span className="font-sans text-[24px] font-bold tabular-nums tracking-tight text-white">
               {formatINR(cartTotals.total)}
             </span>
           </div>

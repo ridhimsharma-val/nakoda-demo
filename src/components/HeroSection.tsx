@@ -55,21 +55,18 @@ export function HeroSection({ ready }: HeroSectionProps) {
       className="relative z-10 flex min-h-[calc(100svh-112px)] items-center overflow-x-clip py-8 sm:py-14 lg:py-10"
     >
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-10">
-        {/* Left Column — directly over silk backdrop, ZERO heavy glass box */}
+        {/* Left Column — directly over real silk backdrop, ZERO heavy box */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
           transition={{ duration: 0.75, ease: EASE_OUT_LUXE }}
-          className="relative z-10 lg:col-span-6 xl:col-span-5 xl:pr-4"
+          className="relative z-10 lg:col-span-6 xl:col-span-6 xl:pr-6"
         >
           <p className="eyebrow font-medium text-[#D4B675]">THE 24K GOLD COLLECTION</p>
 
-          <h1 className="font-display mt-4 text-[clamp(2.45rem,4.9vw,4.55rem)] font-normal leading-[1.03] tracking-[-0.015em] text-[#F4F3EF] sm:mt-5">
-            Nakoda Coins.
-            <br />
-            Pure Gold.
-            <br />
-            Proven Purity.
+          <h1 className="font-display mt-4 text-[clamp(2.35rem,4.05vw,3.95rem)] font-normal leading-[1.06] tracking-[-0.015em] text-[#F4F3EF] sm:mt-5">
+            <span className="block">Nakoda Coins.</span>
+            <span className="block sm:whitespace-nowrap">Pure Gold. Proven Purity.</span>
           </h1>
 
           <p className="mt-4 max-w-[46ch] text-[14.5px] font-light leading-[1.64] text-[#F4F3EF]/80 sm:mt-6 sm:text-[16px] sm:leading-[1.68]">
@@ -113,28 +110,28 @@ export function HeroSection({ ready }: HeroSectionProps) {
           </div>
         </motion.div>
 
-        {/* Right Column — overlapping CertiCard composition keeping both gold pieces 100% legible */}
+        {/* Right Column — overlapping CertiCard composition lifted off the silk fabric */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={{ duration: 0.9, delay: 0.08, ease: EASE_OUT_LUXE }}
-          className="relative flex flex-col items-center lg:col-span-6 lg:items-end xl:col-span-7"
+          className="relative flex flex-col items-center lg:col-span-6 lg:items-end xl:col-span-6"
         >
           <div
             ref={stageRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{ perspective: 1300 }}
-            className="relative aspect-[16/11.6] w-full max-w-[680px] select-none lg:max-w-[740px]"
+            className="relative aspect-[16/11.6] w-full max-w-[660px] select-none lg:max-w-[720px]"
           >
             {/* Subtle soft ambient ground shadow under composition (neutral dark, zero yellow glow) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-[3%] left-[8%] right-[8%] h-[16%] rounded-full"
+              className="pointer-events-none absolute bottom-[3%] left-[8%] right-[8%] h-[18%] rounded-full"
               style={{
                 background:
-                  'radial-gradient(ellipse at center, rgba(4, 19, 23, 0.5) 0%, rgba(4, 19, 23, 0.14) 55%, transparent 78%)',
-                filter: 'blur(20px)',
+                  'radial-gradient(ellipse at center, rgba(2, 12, 15, 0.62) 0%, rgba(2, 12, 15, 0.2) 55%, transparent 78%)',
+                filter: 'blur(24px)',
               }}
             />
 
@@ -146,7 +143,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
               }}
               className="relative h-full w-full"
             >
-              {/* Back Right — 2g 999 Gold Bar CertiCard (gold ingot fully visible above coin card) */}
+              {/* Back Right — 2g 999 Gold Bar CertiCard */}
               <motion.button
                 type="button"
                 aria-label="Inspect 2g 999 Nakoda Gold Bar CertiCard"
@@ -157,21 +154,19 @@ export function HeroSection({ ready }: HeroSectionProps) {
                   x: barX,
                   y: barY,
                   zIndex: focusedCard === 'bar' ? 20 : 10,
-                  filter:
-                    'drop-shadow(0 28px 46px rgba(3, 16, 20, 0.52)) drop-shadow(0 10px 18px rgba(3, 16, 20, 0.34))',
                 }}
                 animate={{
                   rotate: focusedCard === 'bar' ? 1.5 : 3.8,
                   scale: focusedCard === 'bar' ? 1.03 : 1,
                 }}
                 transition={{ duration: 0.45, ease: EASE_OUT_LUXE }}
-                className="absolute right-[1%] top-[1%] w-[64%] cursor-pointer rounded-[3.7%] text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675]"
+                className="absolute right-[1%] top-[1%] w-[64%] cursor-pointer rounded-[3.7%] text-left drop-shadow-[0_24px_40px_rgba(0,0,0,0.55)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675]"
               >
                 <img
                   src="/assets/bar-2g-card.png"
                   alt="Nakoda Coins 2g 999 Fine Gold Bar sealed in turquoise tamper-evident CertiCard"
                   draggable={false}
-                  className="block w-full rounded-[3.7%] object-cover"
+                  className="block w-full rounded-[3.7%] object-cover drop-shadow-[0_12px_20px_rgba(0,0,0,0.42)]"
                 />
               </motion.button>
 
@@ -186,30 +181,22 @@ export function HeroSection({ ready }: HeroSectionProps) {
                   x: coinX,
                   y: coinY,
                   zIndex: focusedCard === 'bar' ? 12 : 18,
-                  filter:
-                    'drop-shadow(0 32px 54px rgba(3, 16, 20, 0.66)) drop-shadow(0 12px 22px rgba(3, 16, 20, 0.42))',
                 }}
                 animate={{
                   rotate: focusedCard === 'coin' ? -1.4 : -2.8,
                   scale: focusedCard === 'coin' ? 1.035 : 1,
                 }}
                 transition={{ duration: 0.45, ease: EASE_OUT_LUXE }}
-                className="absolute bottom-[3%] left-[1%] w-[63%] cursor-pointer rounded-[3.7%] text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675]"
+                className="absolute bottom-[3%] left-[1%] w-[63%] cursor-pointer rounded-[3.7%] text-left drop-shadow-[0_24px_40px_rgba(0,0,0,0.55)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675]"
               >
                 <img
                   src="/assets/coin-2g-card.png"
                   alt="Nakoda Coins 2g 995 Fine Gold Coin sealed in turquoise tamper-evident CertiCard"
                   draggable={false}
-                  className="block w-full rounded-[3.7%] object-cover"
+                  className="block w-full rounded-[3.7%] object-cover drop-shadow-[0_14px_24px_rgba(0,0,0,0.48)]"
                 />
               </motion.button>
             </motion.div>
-          </div>
-
-          {/* Minimal unboxed edition legend beneath cards */}
-          <div className="mt-4 flex w-full max-w-[680px] items-center justify-between border-t border-white/[0.14] pt-3 text-[11px] uppercase tracking-[0.14em] text-[#F4F3EF]/60 lg:max-w-[740px]">
-            <span className="tabular-nums">2g · 995 Coin &amp; 999 Bar</span>
-            <span className="hidden sm:inline">Sealed Assay CertiCard Editions</span>
           </div>
         </motion.div>
       </div>
