@@ -254,10 +254,10 @@ const INITIAL_INQUIRIES = [
     status: 'Open',
     name: 'Neha Deshmukh',
     phone: '9819223344',
-    pieceCode: 'NB-MS-02',
-    pieceTitle: 'Floral Medallion Drop Mangalsutra',
+    pieceCode: 'NB-DS-02',
+    pieceTitle: 'Design 2',
     netWeight: '6.170g',
-    message: 'Interested in viewing the 6.170g Floral Medallion Mangalsutra at Zaveri Bazaar this weekend.',
+    message: 'Interested in viewing Design 2 (Net Wt: 6.170g) at Zaveri Bazaar this weekend.',
   },
 ];
 

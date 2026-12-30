@@ -96,7 +96,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search 1g, 2g, 5g, 10g, 20g gold coins, bars, mangalsutras..."
+                placeholder="Search 1g, 2g, 5g, 10g, 20g gold coins, bars, Design 1–7..."
                 className="w-full bg-transparent text-[14px] text-[#F4F3EF] placeholder:text-[#F4F3EF]/40 focus:outline-none"
               />
               <button

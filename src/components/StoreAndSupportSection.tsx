@@ -82,8 +82,8 @@ export function StoreAndSupportSection() {
                 {STORE_CONFIG.showroomHeading}
               </h2>
               <p className="mt-4 max-w-[46ch] text-[14px] font-light leading-relaxed text-[#F4F3EF]/72">
-                Inspect hallmarked 24K CertiCard bullion editions and our signature 22K mangalsutra
-                collection in person with transparent assay verification.
+                Inspect hallmarked 24K CertiCard bullion editions and our signature 22K fine
+                jewellery designs in person with transparent assay verification.
               </p>
 
               <dl className="mt-8 space-y-5 border-t border-white/[0.14] pt-7 text-[13.5px]">

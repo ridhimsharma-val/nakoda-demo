@@ -66,7 +66,7 @@ export function ExploreCollectionSection() {
 
   const whatsappHref = selectedPiece
     ? `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-        `Hello ${STORE_CONFIG.parentBrand}, I would like to inquire about "${selectedPiece.title}" (${selectedPiece.code}, Net Wt: ${selectedPiece.netWeight}, ${selectedPiece.purity}). Please share store availability.`,
+        `Hello ${STORE_CONFIG.parentBrand}, I would like to inquire about ${selectedPiece.title} (${selectedPiece.code}, Net Wt: ${selectedPiece.netWeight}, ${selectedPiece.purity}). Please share store availability.`,
       )}`
     : '#';
 
@@ -88,7 +88,7 @@ export function ExploreCollectionSection() {
           </div>
 
           <p className="max-w-[38ch] text-[13.5px] font-light leading-relaxed text-[#F4F3EF]/68">
-            Seven curated 22K BIS 916 mangalsutra editions available exclusively for private
+            Seven curated 22K BIS 916 signature jewellery designs available exclusively for private
             viewing and in-store reservation.
           </p>
         </div>
@@ -120,7 +120,7 @@ export function ExploreCollectionSection() {
                       <span className="tabular-nums">Net Wt: {piece.netWeight}</span>
                       <span>{piece.purity}</span>
                     </div>
-                    <h3 className="mt-1.5 min-h-[3rem] font-sans text-[14.5px] font-medium leading-snug text-white transition-colors group-hover:text-[#D4B675] sm:text-[15.5px]">
+                    <h3 className="mt-1.5 min-h-[2.25rem] font-sans text-[15.5px] font-medium leading-snug text-white transition-colors group-hover:text-[#D4B675] sm:text-[16.5px]">
                       {piece.title}
                     </h3>
                   </div>
