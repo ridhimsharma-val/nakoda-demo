@@ -65,18 +65,26 @@ export function Navbar({ cartCount, activeSection, onOpenSearch, onOpenCart }: N
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-white/[0.14] bg-[#07262B]/72 backdrop-blur-md">
-        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[76px] lg:px-10">
-          {/* Left: Text-only wordmark (no icon) */}
+        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:h-[76px] lg:px-10">
+          {/* Left: Official monogram + Bodoni Moda wordmark (no box, border, or pill) */}
           <button
             type="button"
             onClick={handleHomeNav}
-            className="flex shrink-0 cursor-pointer flex-col items-start text-left focus:outline-none focus-visible:opacity-80"
+            className="flex shrink-0 cursor-pointer items-center gap-2 text-left focus:outline-none focus-visible:opacity-80 sm:gap-3"
           >
-            <span className="font-display text-[17px] font-medium leading-none tracking-[0.14em] text-[#D4B675] sm:text-[19px]">
-              NAKODA COINS
-            </span>
-            <span className="mt-1.5 text-[9px] font-medium uppercase leading-none tracking-[0.28em] text-[#F4F3EF]/65 sm:text-[9.5px]">
-              NAKODA BULLION
+            <img
+              src="/assets/store-logo.png"
+              alt="Nakoda Coins emblem"
+              draggable={false}
+              className="h-9 w-auto shrink-0 object-contain md:h-11"
+            />
+            <span className="flex flex-col items-start">
+              <span className="font-display whitespace-nowrap text-[13px] font-medium leading-none tracking-[0.1em] text-[#D4B675] sm:text-[18px] sm:tracking-[0.14em]">
+                NAKODA COINS
+              </span>
+              <span className="mt-1 whitespace-nowrap text-[7.5px] font-medium uppercase leading-none tracking-[0.2em] text-[#F4F3EF]/70 sm:mt-1.5 sm:text-[9.5px] sm:tracking-[0.28em]">
+                NAKODA BULLION
+              </span>
             </span>
           </button>
 
@@ -119,27 +127,27 @@ export function Navbar({ cartCount, activeSection, onOpenSearch, onOpenCart }: N
           </nav>
 
           {/* Right: Search, Admin quick-link, minimal Cart button */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             <button
               type="button"
               onClick={onOpenSearch}
               aria-label="Search collection"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[2px] text-[#F4F3EF]/80 transition-colors duration-200 hover:bg-white/[0.06] hover:text-[#F4F3EF] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675]"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[2px] text-[#F4F3EF]/80 transition-colors duration-200 hover:bg-white/[0.06] hover:text-[#F4F3EF] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675] sm:h-9 sm:w-9"
             >
-              <Search size={17} strokeWidth={1.25} />
+              <Search size={16} strokeWidth={1.25} />
             </button>
 
             <Link
               to="/admin"
               aria-label="Admin console"
               title="Owner Admin Console"
-              className={`flex h-9 w-9 items-center justify-center rounded-[2px] transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675] ${
+              className={`flex h-8 w-8 items-center justify-center rounded-[2px] transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675] sm:h-9 sm:w-9 ${
                 location.pathname === '/admin'
                   ? 'text-[#D4B675]'
                   : 'text-[#F4F3EF]/82 hover:bg-white/[0.06] hover:text-[#F4F3EF]'
               }`}
             >
-              <User size={18} strokeWidth={1.25} />
+              <User size={17} strokeWidth={1.25} />
             </Link>
 
             <span aria-hidden="true" className="hidden h-4 w-px bg-white/[0.14] sm:inline-block" />
@@ -147,7 +155,7 @@ export function Navbar({ cartCount, activeSection, onOpenSearch, onOpenCart }: N
             <button
               type="button"
               onClick={onOpenCart}
-              className="eyebrow tabular-nums flex h-9 cursor-pointer items-center gap-2 rounded-[2px] border border-white/[0.14] px-3 text-[#F4F3EF] transition-colors duration-200 hover:border-white/30 hover:bg-white/[0.05] focus:outline-none focus-visible:border-[#D4B675] sm:px-3.5"
+              className="eyebrow tabular-nums flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-white/[0.14] px-2.5 text-[10px] tracking-[0.12em] text-[#F4F3EF] transition-colors duration-200 hover:border-white/30 hover:bg-white/[0.05] focus:outline-none focus-visible:border-[#D4B675] sm:h-9 sm:gap-2 sm:px-3.5 sm:text-[11px] sm:tracking-[0.16em]"
             >
               <span>CART ({cartCount})</span>
             </button>

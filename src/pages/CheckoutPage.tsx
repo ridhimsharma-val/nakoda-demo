@@ -203,8 +203,25 @@ export function CheckoutPage() {
     return (
       <main className="relative z-10 flex min-h-[calc(100svh-120px)] items-center py-14 pb-28 sm:py-20 lg:pb-24">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-2xl border-t border-white/[0.14] pt-10">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.16] bg-[#0E3E45]/55 px-3.5 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.15em] text-[#D4B675]">
+          <div className="mx-auto max-w-2xl rounded-md border border-white/15 bg-[#08272C]/60 p-7 backdrop-blur-md sm:p-10">
+            <div className="mb-6 flex items-center gap-3 border-b border-white/12 pb-5">
+              <img
+                src="/assets/store-logo.png"
+                alt="Nakoda Coins emblem"
+                draggable={false}
+                className="h-10 w-auto shrink-0 object-contain"
+              />
+              <div>
+                <p className="font-display text-[17px] font-medium leading-none tracking-[0.14em] text-[#D4B675]">
+                  NAKODA COINS
+                </p>
+                <p className="mt-1 text-[9px] uppercase leading-none tracking-[0.26em] text-[#F4F3EF]/62">
+                  NAKODA BULLION
+                </p>
+              </div>
+            </div>
+
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.16] bg-[#0B2D33]/65 px-3.5 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.15em] text-[#D4B675]">
               <Check size={13} strokeWidth={1.5} />
               <span>ORDER PLACED · LIVE SYNC ENABLED</span>
             </div>

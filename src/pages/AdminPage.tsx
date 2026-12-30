@@ -94,9 +94,17 @@ export function AdminPage() {
         {/* Brand + Live API Indicator */}
         <div className="border-b border-white/[0.08] px-5 py-5">
           <div className="flex items-center justify-between">
-            <p className="text-[13.5px] font-semibold uppercase tracking-[0.2em] text-[#D4B675]">
-              NAKODA ADMIN
-            </p>
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/assets/store-logo.png"
+                alt="Nakoda Coins emblem"
+                draggable={false}
+                className="h-8 w-auto shrink-0 object-contain"
+              />
+              <p className="text-[13.5px] font-semibold uppercase tracking-[0.2em] text-[#D4B675]">
+                ADMIN
+              </p>
+            </div>
             <button
               type="button"
               aria-label="Close menu"

@@ -54,13 +54,53 @@ export function SplashScreen({ visible, onComplete }: SplashScreenProps) {
           <div className="absolute inset-0 bg-gradient-to-r from-[#07262B]/72 via-[#0B333A]/48 to-[#07262B]/60" />
           <div className="silk-noise absolute inset-0" />
 
-          {/* Centered minimalist lockup */}
+          {/* Centered minimalist lockup with official monogram */}
           <div className="relative z-10 flex w-full max-w-4xl flex-col items-center px-6 text-center">
+            {/* Official logo with true PNG alpha-masked gold sheen sweep (zero rectangular halo) */}
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.55, ease: EASE_OUT_LUXE }}
+              className="relative mb-5 inline-block"
+            >
+              <img
+                src="/assets/store-logo.png"
+                alt="Nakoda Coins official emblem"
+                draggable={false}
+                className="relative z-10 block h-16 w-auto object-contain md:h-20"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+                style={{
+                  maskImage: 'url(/assets/store-logo.png)',
+                  WebkitMaskImage: 'url(/assets/store-logo.png)',
+                  maskSize: 'contain',
+                  WebkitMaskSize: 'contain',
+                  maskRepeat: 'no-repeat',
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskPosition: 'center',
+                  WebkitMaskPosition: 'center',
+                }}
+              >
+                <motion.span
+                  initial={{ x: '-140%' }}
+                  animate={{ x: '240%' }}
+                  transition={{ duration: 1.05, delay: 0.14, ease: EASE_OUT_LUXE }}
+                  className="block h-full w-1/2 -skew-x-12"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, transparent 0%, rgba(243, 230, 196, 0.72) 50%, transparent 100%)',
+                  }}
+                />
+              </div>
+            </motion.div>
+
             <motion.h1
               initial={{ opacity: 0.2, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.42, ease: EASE_OUT_LUXE }}
-              className="font-display wordmark-sheen text-[clamp(2rem,5.2vw,3.4rem)] font-medium leading-none tracking-[0.14em] sm:whitespace-nowrap"
+              className="font-display wordmark-sheen text-[clamp(1.85rem,4.5vw,2.9rem)] font-medium leading-none tracking-[0.14em] sm:whitespace-nowrap"
             >
               NAKODA COINS
             </motion.h1>
@@ -83,7 +123,7 @@ export function SplashScreen({ visible, onComplete }: SplashScreenProps) {
             </motion.p>
 
             {/* Razor-thin gold progress hairline */}
-            <div className="mt-9 h-px w-48 overflow-hidden bg-white/[0.14]">
+            <div className="mt-8 h-px w-48 overflow-hidden bg-white/[0.14]">
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}

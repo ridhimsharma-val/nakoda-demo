@@ -333,13 +333,21 @@ export function StoreAndSupportSection() {
       <footer className="border-t border-white/15 bg-[#07262B]/72 py-10 backdrop-blur-md">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col items-start justify-between gap-6 border-b border-white/[0.12] pb-8 md:flex-row md:items-center">
-            <div>
-              <p className="font-display text-[20px] font-medium tracking-[0.14em] text-[#D4B675]">
-                NAKODA COINS
-              </p>
-              <p className="mt-1 text-[9.5px] uppercase tracking-[0.28em] text-[#F4F3EF]/58">
-                {STORE_CONFIG.parentBrand}
-              </p>
+            <div className="flex items-center gap-3">
+              <img
+                src="/assets/store-logo.png"
+                alt="Nakoda Coins emblem"
+                draggable={false}
+                className="h-9 w-auto shrink-0 object-contain"
+              />
+              <div>
+                <p className="font-display text-[20px] font-medium leading-none tracking-[0.14em] text-[#D4B675]">
+                  NAKODA COINS
+                </p>
+                <p className="mt-1.5 text-[9.5px] uppercase leading-none tracking-[0.28em] text-[#F4F3EF]/62">
+                  {STORE_CONFIG.parentBrand}
+                </p>
+              </div>
             </div>
 
             <nav aria-label="Footer quick links" className="flex flex-wrap gap-x-6 gap-y-2.5 text-[11px] uppercase tracking-[0.15em] text-[#F4F3EF]/72">

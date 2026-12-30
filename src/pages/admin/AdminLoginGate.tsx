@@ -27,13 +27,21 @@ export function AdminLoginGate({ onSuccess }: AdminLoginGateProps) {
     <div className="flex min-h-svh flex-col items-center justify-center bg-[#0C1417] px-4 py-12 text-[#F1F5F6]">
       <div className="w-full max-w-[380px] rounded-[4px] border border-white/[0.08] bg-[#131E22] p-8">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-5">
-          <div>
-            <p className="font-sans text-[14px] font-semibold uppercase tracking-[0.2em] text-[#D4B675]">
-              NAKODA ADMIN
-            </p>
-            <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[#8FA1A6]">
-              Bullion Operations Console
-            </p>
+          <div className="flex items-center gap-3">
+            <img
+              src="/assets/store-logo.png"
+              alt="Nakoda Coins emblem"
+              draggable={false}
+              className="h-8 w-auto shrink-0 object-contain"
+            />
+            <div>
+              <p className="font-sans text-[13.5px] font-semibold uppercase tracking-[0.2em] text-[#D4B675]">
+                ADMIN
+              </p>
+              <p className="mt-1 text-[10.5px] uppercase tracking-[0.14em] text-[#8FA1A6]">
+                Bullion Operations Console
+              </p>
+            </div>
           </div>
           <span className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/[0.08] bg-[#0C1417] text-[#8FA1A6]">
             <Lock size={15} strokeWidth={1.25} />
