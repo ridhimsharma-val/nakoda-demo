@@ -1,4 +1,4 @@
-import { useRef, useState, type MouseEvent } from 'react';
+import { useRef, type MouseEvent } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
@@ -7,41 +7,42 @@ interface HeroSectionProps {
 }
 
 const EASE_OUT_LUXE = [0.22, 1, 0.36, 1] as const;
+const PARALLAX_SPRING = { stiffness: 120, damping: 22, mass: 0.5 };
 
 export function HeroSection({ ready }: HeroSectionProps) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const [focusedCard, setFocusedCard] = useState<'coin' | 'bar' | null>(null);
 
-  // Smooth spring-driven pointer tracking for subtle museum-glass parallax
+  // Single pointer tracker on static outer wrapper — zero useState coordinates
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
 
-  const springX = useSpring(pointerX, { stiffness: 110, damping: 22, mass: 0.6 });
-  const springY = useSpring(pointerY, { stiffness: 110, damping: 22, mass: 0.6 });
+  const springX = useSpring(pointerX, PARALLAX_SPRING);
+  const springY = useSpring(pointerY, PARALLAX_SPRING);
 
-  const stageRotateY = useTransform(springX, [-0.5, 0.5], [-6, 6]);
-  const stageRotateX = useTransform(springY, [-0.5, 0.5], [5, -5]);
+  // Front Coin card (z-20): slightly stronger depth shift (±8px / ±3deg)
+  const coinX = useTransform(springX, [-0.5, 0.5], [-8, 8]);
+  const coinY = useTransform(springY, [-0.5, 0.5], [-8, 8]);
+  const coinRotateY = useTransform(springX, [-0.5, 0.5], [-3, 3]);
+  const coinRotateX = useTransform(springY, [-0.5, 0.5], [3, -3]);
 
-  // Distinct parallax depth planes for foreground coin card and background bar card
-  const barX = useTransform(springX, [-0.5, 0.5], [-16, 16]);
-  const barY = useTransform(springY, [-0.5, 0.5], [-10, 10]);
-
-  const coinX = useTransform(springX, [-0.5, 0.5], [14, -14]);
-  const coinY = useTransform(springY, [-0.5, 0.5], [9, -9]);
+  // Back Bar card (z-10): gentler depth shift (±4px / ±2deg)
+  const barX = useTransform(springX, [-0.5, 0.5], [-4, 4]);
+  const barY = useTransform(springY, [-0.5, 0.5], [-4, 4]);
+  const barRotateY = useTransform(springX, [-0.5, 0.5], [-2, 2]);
+  const barRotateX = useTransform(springY, [-0.5, 0.5], [2, -2]);
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     const rect = stageRef.current?.getBoundingClientRect();
     if (!rect) return;
     const nx = (event.clientX - rect.left) / rect.width - 0.5;
     const ny = (event.clientY - rect.top) / rect.height - 0.5;
-    pointerX.set(nx);
-    pointerY.set(ny);
+    pointerX.set(Math.max(-0.5, Math.min(0.5, nx)));
+    pointerY.set(Math.max(-0.5, Math.min(0.5, ny)));
   };
 
   const handleMouseLeave = () => {
     pointerX.set(0);
     pointerY.set(0);
-    setFocusedCard(null);
   };
 
   const scrollTo = (id: string) => {
@@ -98,19 +99,23 @@ export function HeroSection({ ready }: HeroSectionProps) {
             </button>
           </div>
 
-          {/* Quiet inline trust line anchored by a single neutral hairline */}
+          {/* Quiet inline trust line — clean flex spacing, zero colliding icon */}
           <div className="mt-7 border-t border-white/[0.14] pt-4 sm:mt-10 sm:pt-5">
-            <p className="text-[10.5px] font-normal tracking-[0.04em] text-[#F4F3EF]/66 sm:text-[12px] sm:tracking-[0.06em]">
+            <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-[11px] font-normal tracking-[0.05em] text-[#F4F3EF]/70 sm:text-[12px]">
               <span>BIS Hallmarked</span>
-              <span className="mx-1.5 text-white/25 sm:mx-2">·</span>
+              <span aria-hidden="true" className="text-white/30">
+                ·
+              </span>
               <span>995 &amp; 999.9 Purity</span>
-              <span className="mx-1.5 text-white/25 sm:mx-2">·</span>
+              <span aria-hidden="true" className="text-white/30">
+                ·
+              </span>
               <span className="whitespace-nowrap">Tamper-Evident CertiCard</span>
             </p>
           </div>
         </motion.div>
 
-        {/* Right Column — overlapping CertiCard composition lifted off the silk fabric */}
+        {/* Right Column — static outer pointer wrapper driving locked-stack smooth parallax */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
@@ -122,9 +127,19 @@ export function HeroSection({ ready }: HeroSectionProps) {
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{ perspective: 1300 }}
-            className="relative aspect-[16/11.6] w-full max-w-[660px] select-none lg:max-w-[720px]"
+            className="relative aspect-[16/11.6] w-full max-w-[660px] cursor-pointer select-none lg:max-w-[720px]"
+            onClick={() => scrollTo('coins-catalog')}
+            role="button"
+            tabIndex={0}
+            aria-label="View Nakoda Gold Coins and Bars collection"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                scrollTo('coins-catalog');
+              }
+            }}
           >
-            {/* Subtle soft ambient ground shadow under composition (neutral dark, zero yellow glow) */}
+            {/* Subtle soft ambient ground shadow under composition */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute bottom-[3%] left-[8%] right-[8%] h-[18%] rounded-full"
@@ -135,67 +150,44 @@ export function HeroSection({ ready }: HeroSectionProps) {
               }}
             />
 
+            {/* Back Right — 2g 999 Gold Bar CertiCard (permanently locked at z-10) */}
             <motion.div
               style={{
-                rotateX: stageRotateX,
-                rotateY: stageRotateY,
-                transformStyle: 'preserve-3d',
+                x: barX,
+                y: barY,
+                rotateX: barRotateX,
+                rotateY: barRotateY,
+                rotateZ: 3.8,
+                transformPerspective: 1300,
               }}
-              className="relative h-full w-full"
+              className="pointer-events-none absolute right-[1%] top-[1%] z-10 w-[64%] transform-gpu rounded-[3.7%] will-change-transform drop-shadow-[0_24px_40px_rgba(0,0,0,0.55)]"
             >
-              {/* Back Right — 2g 999 Gold Bar CertiCard */}
-              <motion.button
-                type="button"
-                aria-label="Inspect 2g 999 Nakoda Gold Bar CertiCard"
-                onClick={() => scrollTo('coins-catalog')}
-                onMouseEnter={() => setFocusedCard('bar')}
-                onMouseLeave={() => setFocusedCard(null)}
-                style={{
-                  x: barX,
-                  y: barY,
-                  zIndex: focusedCard === 'bar' ? 20 : 10,
-                }}
-                animate={{
-                  rotate: focusedCard === 'bar' ? 1.5 : 3.8,
-                  scale: focusedCard === 'bar' ? 1.03 : 1,
-                }}
-                transition={{ duration: 0.45, ease: EASE_OUT_LUXE }}
-                className="absolute right-[1%] top-[1%] w-[64%] cursor-pointer rounded-[3.7%] text-left drop-shadow-[0_24px_40px_rgba(0,0,0,0.55)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675]"
-              >
-                <img
-                  src="/assets/bar-2g-card.png"
-                  alt="Nakoda Coins 2g 999 Fine Gold Bar sealed in turquoise tamper-evident CertiCard"
-                  draggable={false}
-                  className="block w-full rounded-[3.7%] object-cover drop-shadow-[0_12px_20px_rgba(0,0,0,0.42)]"
-                />
-              </motion.button>
+              <img
+                src="/assets/bar-2g-card.png"
+                alt="Nakoda Coins 2g 999 Fine Gold Bar sealed in turquoise tamper-evident CertiCard"
+                draggable={false}
+                className="pointer-events-none block w-full rounded-[3.7%] object-cover drop-shadow-[0_12px_20px_rgba(0,0,0,0.42)]"
+              />
+            </motion.div>
 
-              {/* Front Left — 2g 995 Gold Coin CertiCard */}
-              <motion.button
-                type="button"
-                aria-label="Inspect 2g 995 Nakoda Gold Coin CertiCard"
-                onClick={() => scrollTo('coins-catalog')}
-                onMouseEnter={() => setFocusedCard('coin')}
-                onMouseLeave={() => setFocusedCard(null)}
-                style={{
-                  x: coinX,
-                  y: coinY,
-                  zIndex: focusedCard === 'bar' ? 12 : 18,
-                }}
-                animate={{
-                  rotate: focusedCard === 'coin' ? -1.4 : -2.8,
-                  scale: focusedCard === 'coin' ? 1.035 : 1,
-                }}
-                transition={{ duration: 0.45, ease: EASE_OUT_LUXE }}
-                className="absolute bottom-[3%] left-[1%] w-[63%] cursor-pointer rounded-[3.7%] text-left drop-shadow-[0_24px_40px_rgba(0,0,0,0.55)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675]"
-              >
-                <img
-                  src="/assets/coin-2g-card.png"
-                  alt="Nakoda Coins 2g 995 Fine Gold Coin sealed in turquoise tamper-evident CertiCard"
-                  draggable={false}
-                  className="block w-full rounded-[3.7%] object-cover drop-shadow-[0_14px_24px_rgba(0,0,0,0.48)]"
-                />
-              </motion.button>
+            {/* Front Left — 2g 995 Gold Coin CertiCard (permanently locked at z-20) */}
+            <motion.div
+              style={{
+                x: coinX,
+                y: coinY,
+                rotateX: coinRotateX,
+                rotateY: coinRotateY,
+                rotateZ: -2.8,
+                transformPerspective: 1300,
+              }}
+              className="pointer-events-none absolute bottom-[3%] left-[1%] z-20 w-[63%] transform-gpu rounded-[3.7%] will-change-transform drop-shadow-[0_24px_40px_rgba(0,0,0,0.55)]"
+            >
+              <img
+                src="/assets/coin-2g-card.png"
+                alt="Nakoda Coins 2g 995 Fine Gold Coin sealed in turquoise tamper-evident CertiCard"
+                draggable={false}
+                className="pointer-events-none block w-full rounded-[3.7%] object-cover drop-shadow-[0_14px_24px_rgba(0,0,0,0.48)]"
+              />
             </motion.div>
           </div>
         </motion.div>
