@@ -93,6 +93,11 @@ interface BullionContextValue {
   isInStock: (productId: string) => boolean;
   refreshRates: () => Promise<void>;
   overrideRates: (partial: Partial<Pick<LiveRates, 'gold999' | 'gold995' | 'silver999'>>) => void;
+  publishRateSettings: (payload: {
+    mode: 'auto' | 'manual';
+    rates: Pick<LiveRates, 'gold999' | 'gold995' | 'silver999'>;
+    makingCharges: Record<WeightGrams, number>;
+  }) => void;
   clearAdminOverride: () => void;
   updateMakingCharge: (weight: WeightGrams, charge: number) => void;
   setProductStock: (productId: string, inStock: boolean) => void;
@@ -358,6 +363,35 @@ export function BullionProvider({ children }: { children: ReactNode }) {
     [state, persistState],
   );
 
+  const publishRateSettings = useCallback(
+    (payload: {
+      mode: 'auto' | 'manual';
+      rates: Pick<LiveRates, 'gold999' | 'gold995' | 'silver999'>;
+      makingCharges: Record<WeightGrams, number>;
+    }) => {
+      const next: PersistedBullionState = {
+        ...state,
+        rates: {
+          ...state.rates,
+          gold999: Math.max(1, Math.round(payload.rates.gold999)),
+          gold995: Math.max(1, Math.round(payload.rates.gold995)),
+          silver999: Math.max(1, Number(payload.rates.silver999.toFixed(1))),
+        },
+        makingCharges: {
+          1: Math.max(0, Math.round(payload.makingCharges[1])),
+          2: Math.max(0, Math.round(payload.makingCharges[2])),
+          5: Math.max(0, Math.round(payload.makingCharges[5])),
+          10: Math.max(0, Math.round(payload.makingCharges[10])),
+          20: Math.max(0, Math.round(payload.makingCharges[20])),
+        },
+        source: payload.mode === 'manual' ? 'admin-override' : 'simulated',
+        lastUpdated: Date.now(),
+      };
+      persistState(next);
+    },
+    [state, persistState],
+  );
+
   const clearAdminOverride = useCallback(() => {
     persistState({
       ...state,
@@ -518,6 +552,7 @@ export function BullionProvider({ children }: { children: ReactNode }) {
     isInStock,
     refreshRates,
     overrideRates,
+    publishRateSettings,
     clearAdminOverride,
     updateMakingCharge,
     setProductStock,

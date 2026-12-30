@@ -59,10 +59,12 @@ export interface OrderRecord {
   history: OrderHistoryEvent[];
 }
 
+export type TicketStatus = 'Open' | 'In Progress' | 'Resolved';
+
 export interface ComplaintRecord {
   id: string;
   createdAt: string;
-  status: string;
+  status: TicketStatus | string;
   orderId?: string;
   category?: string;
   name?: string;
@@ -73,7 +75,7 @@ export interface ComplaintRecord {
 export interface InquiryRecord {
   id: string;
   createdAt: string;
-  status: string;
+  status: TicketStatus | string;
   name?: string;
   phone?: string;
   pieceCode?: string;
@@ -115,6 +117,8 @@ export interface OrderContextValue {
   updateOrderNote: (orderId: string, note?: string, awb?: string) => void;
   addComplaint: (entry: Omit<ComplaintRecord, 'id' | 'createdAt' | 'status'>) => ComplaintRecord;
   addInquiry: (entry: Omit<InquiryRecord, 'id' | 'createdAt' | 'status'>) => InquiryRecord;
+  updateComplaintStatus: (complaintId: string, status: TicketStatus) => void;
+  updateInquiryStatus: (inquiryId: string, status: TicketStatus) => void;
   getOrderById: (rawId: string | undefined) => OrderRecord | undefined;
 }
 

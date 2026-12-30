@@ -14,7 +14,7 @@ import { RatesPage } from './pages/RatesPage';
 import { CoinDetailPage } from './pages/CoinDetailPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { TrackOrderPage } from './pages/TrackOrderPage';
-import { PlaceholderPage } from './pages/PlaceholderPage';
+import { AdminPage } from './pages/AdminPage';
 
 const SPLASH_SESSION_KEY = 'nakoda_splash_seen';
 
@@ -32,6 +32,7 @@ function AppShell() {
   const [cartOpen, setCartOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
   const { cartCount } = useBullion();
 
   const handleSplashComplete = useCallback(() => {
@@ -85,6 +86,19 @@ function AppShell() {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   }, [location.pathname]);
 
+  // Complete visual isolation for /admin — crisp flat dark-slate utility interface
+  if (isAdminRoute) {
+    return (
+      <div className="min-h-svh bg-[#0C1417] text-[#F1F5F6]">
+        <Routes>
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
+        </Routes>
+        <ToastNoticeBanner flat />
+      </div>
+    );
+  }
+
   return (
     <div className="relative min-h-svh text-[#F4F3EF]">
       <SilkBackdrop />
@@ -113,7 +127,6 @@ function AppShell() {
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/track" element={<TrackOrderPage />} />
         <Route path="/track/:orderId" element={<TrackOrderPage />} />
-        <Route path="/admin" element={<PlaceholderPage variant="admin" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 

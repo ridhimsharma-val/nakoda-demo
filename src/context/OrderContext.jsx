@@ -234,11 +234,38 @@ const INITIAL_ORDERS = [
   },
 ];
 
+const INITIAL_COMPLAINTS = [
+  {
+    id: 'CMP-1041',
+    createdAt: hoursAgoIso(14),
+    status: 'Open',
+    orderId: '#NK-2048',
+    category: 'Order Delay',
+    name: 'Siddharth Rao',
+    phone: '9820114422',
+    message: 'Could you confirm whether the insured courier can deliver after 6:00 PM IST today?',
+  },
+];
+
+const INITIAL_INQUIRIES = [
+  {
+    id: 'INQ-500',
+    createdAt: hoursAgoIso(7),
+    status: 'Open',
+    name: 'Neha Deshmukh',
+    phone: '9819223344',
+    pieceCode: 'NB-MS-02',
+    pieceTitle: 'Floral Medallion Drop Mangalsutra',
+    netWeight: '6.170g',
+    message: 'Interested in viewing the 6.170g Floral Medallion Mangalsutra at Zaveri Bazaar this weekend.',
+  },
+];
+
 function createDefaultStore() {
   return {
     orders: INITIAL_ORDERS,
-    complaints: [],
-    inquiries: [],
+    complaints: INITIAL_COMPLAINTS,
+    inquiries: INITIAL_INQUIRIES,
   };
 }
 
@@ -495,7 +522,7 @@ export function OrderProvider({ children }) {
       const record = {
         id: `INQ-${maxNum + 1}`,
         createdAt: now,
-        status: 'New',
+        status: 'Open',
         ...entry,
       };
       const nextStore = {
@@ -509,6 +536,30 @@ export function OrderProvider({ children }) {
     },
     [],
   );
+
+  const updateComplaintStatus = useCallback((complaintId, status) => {
+    const nextStore = {
+      ...storeRef.current,
+      complaints: storeRef.current.complaints.map((item) =>
+        item.id === complaintId ? { ...item, status } : item,
+      ),
+    };
+    storeRef.current = nextStore;
+    setStore(nextStore);
+    persistStore(nextStore);
+  }, []);
+
+  const updateInquiryStatus = useCallback((inquiryId, status) => {
+    const nextStore = {
+      ...storeRef.current,
+      inquiries: storeRef.current.inquiries.map((item) =>
+        item.id === inquiryId ? { ...item, status } : item,
+      ),
+    };
+    storeRef.current = nextStore;
+    setStore(nextStore);
+    persistStore(nextStore);
+  }, []);
 
   const getOrderById = useCallback(
     (rawId) => {
@@ -534,6 +585,8 @@ export function OrderProvider({ children }) {
       updateOrderNote,
       addComplaint,
       addInquiry,
+      updateComplaintStatus,
+      updateInquiryStatus,
       getOrderById,
     }),
     [
@@ -545,6 +598,8 @@ export function OrderProvider({ children }) {
       updateOrderNote,
       addComplaint,
       addInquiry,
+      updateComplaintStatus,
+      updateInquiryStatus,
       getOrderById,
     ],
   );
