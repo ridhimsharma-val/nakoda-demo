@@ -1,18 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BullionProvider, useBullion } from './hooks/useLiveGoldRate.js';
 import { SilkBackdrop } from './components/SilkBackdrop';
 import { SplashScreen } from './components/SplashScreen';
 import { TopRateBar } from './components/TopRateBar';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { EditorialSections } from './components/EditorialSections';
-import { CartDrawer, SearchOverlay, type CartItem } from './components/Overlays';
+import { CartDrawer, SearchOverlay } from './components/Overlays';
+import { ToastNoticeBanner } from './components/Toast';
+import { RatesPage } from './pages/RatesPage';
+import { CoinDetailPage } from './pages/CoinDetailPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
-import {
-  calculateEditionPrice,
-  type BullionEdition,
-  type WeightGrams,
-} from './data/catalog';
 
 const SPLASH_SESSION_KEY = 'nakoda_splash_seen';
 
@@ -24,13 +23,13 @@ function shouldShowSplash(): boolean {
   }
 }
 
-export default function App() {
+function AppShell() {
   const [showSplash, setShowSplash] = useState<boolean>(() => shouldShowSplash());
   const [searchOpen, setSearchOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [activeSection, setActiveSection] = useState('hero');
   const location = useLocation();
+  const { cartCount } = useBullion();
 
   const handleSplashComplete = useCallback(() => {
     try {
@@ -78,50 +77,10 @@ export default function App() {
     };
   }, [location.pathname]);
 
-  // Scroll to top when navigating between routes
+  // Scroll instantly to top when navigating between routes (overriding smooth scroll CSS)
   useEffect(() => {
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   }, [location.pathname]);
-
-  const handleAddToCart = (edition: BullionEdition, weight: WeightGrams) => {
-    const key = `${edition.id}-${weight}`;
-    const unitPrice = calculateEditionPrice(weight, edition.rateMultiplier);
-
-    setCartItems((prev) => {
-      const existing = prev.find((item) => item.key === key);
-      if (existing) {
-        return prev.map((item) =>
-          item.key === key ? { ...item, quantity: item.quantity + 1 } : item,
-        );
-      }
-      return [
-        ...prev,
-        {
-          key,
-          editionId: edition.id,
-          title: edition.title,
-          purity: edition.purity,
-          weight,
-          unitPrice,
-          quantity: 1,
-          image: edition.image,
-        },
-      ];
-    });
-    setCartOpen(true);
-  };
-
-  const handleUpdateQty = (key: string, delta: number) => {
-    setCartItems((prev) =>
-      prev
-        .map((item) =>
-          item.key === key ? { ...item, quantity: item.quantity + delta } : item,
-        )
-        .filter((item) => item.quantity > 0),
-    );
-  };
-
-  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <div className="relative min-h-svh text-[#F4F3EF]">
@@ -142,23 +101,29 @@ export default function App() {
           element={
             <main>
               <HeroSection ready={!showSplash} />
-              <EditorialSections onAddToCart={handleAddToCart} />
+              <EditorialSections onOpenCart={() => setCartOpen(true)} />
             </main>
           }
         />
-        <Route path="/rates" element={<PlaceholderPage variant="rates" />} />
+        <Route path="/rates" element={<RatesPage />} />
+        <Route path="/coins/:id" element={<CoinDetailPage onOpenCart={() => setCartOpen(true)} />} />
+        <Route path="/checkout" element={<PlaceholderPage variant="checkout" />} />
         <Route path="/track" element={<PlaceholderPage variant="track" />} />
         <Route path="/admin" element={<PlaceholderPage variant="admin" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
-      <CartDrawer
-        open={cartOpen}
-        items={cartItems}
-        onClose={() => setCartOpen(false)}
-        onUpdateQty={handleUpdateQty}
-      />
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+      <ToastNoticeBanner />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BullionProvider>
+      <AppShell />
+    </BullionProvider>
   );
 }

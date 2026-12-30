@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
-import { LIVE_GOLD_RATE_24K, formatINR } from '../data/catalog';
+import { formatINR } from '../data/catalog';
+import { useBullion } from '../hooks/useLiveGoldRate.js';
 
 export function TopRateBar() {
+  const { rates } = useBullion();
+
   return (
     <Link
       to="/rates"
@@ -17,7 +20,7 @@ export function TopRateBar() {
         {/* Desktop / tablet full string */}
         <p className="hidden text-[10.5px] font-medium uppercase tracking-[0.15em] text-[#F4F3EF]/85 transition-colors group-hover:text-[#F4F3EF] sm:block lg:text-[11px] lg:tracking-[0.16em]">
           <span>LIVE GOLD RATE: </span>
-          <span className="tabular-nums text-[#F4F3EF]">{formatINR(LIVE_GOLD_RATE_24K)}/g</span>
+          <span className="tabular-nums text-[#F4F3EF]">{formatINR(rates.gold999)}/g</span>
           <span> (24K 999.9)</span>
           <span className="mx-2 text-white/30">·</span>
           <span>BIS HALLMARKED</span>
@@ -30,7 +33,7 @@ export function TopRateBar() {
         {/* Compact mobile string — prevents overflow on narrow viewports */}
         <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#F4F3EF]/90 sm:hidden">
           <span>LIVE GOLD: </span>
-          <span className="tabular-nums text-[#F4F3EF]">{formatINR(LIVE_GOLD_RATE_24K)}/g</span>
+          <span className="tabular-nums text-[#F4F3EF]">{formatINR(rates.gold999)}/g</span>
           <span> (24K 999.9)</span>
           <span className="mx-1.5 text-white/30">·</span>
           <span>BIS HALLMARKED</span>

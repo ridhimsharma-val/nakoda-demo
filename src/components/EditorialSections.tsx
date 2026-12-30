@@ -1,132 +1,19 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Phone, Clock, ShieldCheck } from 'lucide-react';
-import {
-  BULLION_EDITIONS,
-  FINE_JEWELLERY_LOOKBOOK,
-  WEIGHT_OPTIONS,
-  calculateEditionPrice,
-  formatINR,
-  type BullionEdition,
-  type WeightGrams,
-} from '../data/catalog';
+import { FINE_JEWELLERY_LOOKBOOK } from '../data/catalog';
+import { CoinsCatalogSection } from './CoinsCatalogSection';
 
 interface EditorialSectionsProps {
-  onAddToCart: (edition: BullionEdition, weight: WeightGrams) => void;
+  onOpenCart: () => void;
 }
 
-export function EditorialSections({ onAddToCart }: EditorialSectionsProps) {
-  const [selectedWeights, setSelectedWeights] = useState<Record<string, WeightGrams>>({
-    'nakoda-coin-995': 2,
-    'nakoda-bar-999': 2,
-  });
-
-  const handleWeight = (editionId: string, weight: WeightGrams) => {
-    setSelectedWeights((prev) => ({ ...prev, [editionId]: weight }));
-  };
-
+export function EditorialSections({ onOpenCart }: EditorialSectionsProps) {
   return (
     <div className="relative z-10 pb-20 lg:pb-0">
-      {/* Section 1: Coins & Bars Catalog Anchor — open hairline architecture, zero box-in-box */}
-      <section
-        id="coins-catalog"
-        className="scroll-mt-24 border-t border-white/[0.14] py-20 sm:py-24 lg:py-28"
-      >
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 border-b border-white/[0.14] pb-8 md:flex-row md:items-end">
-            <div>
-              <p className="eyebrow font-medium text-[#D4B675]">CERTICARD BULLION</p>
-              <h2 className="font-display mt-3 text-[clamp(2rem,3.6vw,3.1rem)] font-normal leading-[1.08] text-[#F4F3EF]">
-                Gold Coins &amp; Minted Bars
-              </h2>
-            </div>
-            <Link
-              to="/rates"
-              className="eyebrow inline-flex items-center gap-2 border-b border-white/25 pb-1 text-[#F4F3EF]/80 transition-colors hover:border-[#D4B675] hover:text-[#D4B675]"
-            >
-              <span>VIEW LIVE RATE SHEET</span>
-              <ArrowRight size={13} strokeWidth={1.25} />
-            </Link>
-          </div>
+      {/* Phase 2 Shoppable Gold Coins & Bars Grid */}
+      <CoinsCatalogSection onAddedToCart={onOpenCart} />
 
-          <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
-            {BULLION_EDITIONS.map((edition) => {
-              const weight = selectedWeights[edition.id] ?? edition.defaultWeight;
-              const price = calculateEditionPrice(weight, edition.rateMultiplier);
-
-              return (
-                <article
-                  key={edition.id}
-                  className="flex flex-col justify-between border-b border-white/[0.14] pb-10 lg:pb-12"
-                >
-                  <div>
-                    <div className="py-4 px-2">
-                      <img
-                        src={edition.image}
-                        alt={edition.title}
-                        className="mx-auto block w-full max-w-[520px] rounded-[3.7%] transition-transform duration-500 ease-out hover:scale-[1.02]"
-                        style={{
-                          filter: 'drop-shadow(0 22px 38px rgba(3, 16, 20, 0.54))',
-                        }}
-                      />
-                    </div>
-
-                    <div className="mt-8 flex items-baseline justify-between gap-4">
-                      <div>
-                        <p className="eyebrow text-[#F4F3EF]/55">{edition.subtitle}</p>
-                        <h3 className="font-display mt-2 text-[28px] font-normal leading-tight text-[#F4F3EF]">
-                          {edition.title}
-                        </h3>
-                      </div>
-                      <p className="tabular-nums font-display text-[26px] font-normal text-[#F4F3EF]">
-                        {formatINR(price)}
-                      </p>
-                    </div>
-
-                    <p className="mt-3 max-w-[52ch] text-[14px] font-light leading-relaxed text-[#F4F3EF]/72">
-                      {edition.description}
-                    </p>
-                  </div>
-
-                  {/* Weight selector pills (rounded-full reserved strictly for tiny pills) + crisp button */}
-                  <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="eyebrow mr-1 text-[#F4F3EF]/50">Weight</span>
-                      {WEIGHT_OPTIONS.map((opt) => {
-                        const active = opt === weight;
-                        return (
-                          <button
-                            key={opt}
-                            type="button"
-                            onClick={() => handleWeight(edition.id, opt)}
-                            className={`tabular-nums cursor-pointer rounded-full border px-3 py-1 text-[11px] font-medium transition-colors duration-200 ${
-                              active
-                                ? 'border-[#D4B675] bg-[#D4B675] text-[#0E3E45]'
-                                : 'border-white/[0.14] text-[#F4F3EF]/75 hover:border-white/35 hover:text-[#F4F3EF]'
-                            }`}
-                          >
-                            {opt}g
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onAddToCart(edition, weight)}
-                      className="eyebrow inline-flex h-[42px] cursor-pointer items-center justify-center rounded-[2px] border border-white/25 px-6 font-medium text-[#F4F3EF] transition-colors duration-200 hover:border-[#D4B675] hover:text-[#D4B675]"
-                    >
-                      ADD TO CART
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 2: Fine Jewellery Lookbook — showcasing all 7 watermark-free mangalsutra assets */}
+      {/* Fine Jewellery Lookbook — showcasing all 7 watermark-free mangalsutra assets */}
       <section
         id="lookbook"
         className="scroll-mt-24 border-t border-white/[0.14] py-20 sm:py-24 lg:py-28"
@@ -172,7 +59,7 @@ export function EditorialSections({ onAddToCart }: EditorialSectionsProps) {
             ))}
 
             {/* Quiet 8th editorial cell completing the 4x2 grid rhythm on xl viewports */}
-            <div className="flex flex-col justify-between border border-white/[0.14] p-7 rounded-[2px] sm:col-span-1">
+            <div className="flex flex-col justify-between rounded-[2px] border border-white/[0.14] p-7">
               <div>
                 <p className="eyebrow text-[#D4B675]">BESPOKE ORDERING</p>
                 <h3 className="font-display mt-4 text-[26px] font-normal leading-snug text-[#F4F3EF]">
@@ -195,7 +82,7 @@ export function EditorialSections({ onAddToCart }: EditorialSectionsProps) {
         </div>
       </section>
 
-      {/* Section 3: Visit Store & Architectural Footer */}
+      {/* Visit Store & Architectural Footer */}
       <footer
         id="visit-store"
         className="scroll-mt-24 border-t border-white/[0.14] bg-[#0E3E45]/55 pt-16 pb-12"
