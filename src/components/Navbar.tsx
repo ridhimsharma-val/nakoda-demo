@@ -55,7 +55,10 @@ export function Navbar({ cartCount, activeSection, onOpenSearch, onOpenCart }: N
   };
 
   const isNavActive = (item: NavItem) => {
-    if (item.type === 'route') return location.pathname === item.target;
+    if (item.type === 'route') {
+      if (item.target === '/track') return location.pathname.startsWith('/track');
+      return location.pathname === item.target;
+    }
     return location.pathname === '/' && activeSection === item.id;
   };
 
@@ -207,10 +210,10 @@ export function Navbar({ cartCount, activeSection, onOpenSearch, onOpenCart }: N
           <Link
             to="/track"
             className={`relative flex flex-col items-center justify-center gap-1 transition-colors ${
-              location.pathname === '/track' ? 'text-[#D4B675]' : 'text-[#F4F3EF]/70'
+              location.pathname.startsWith('/track') ? 'text-[#D4B675]' : 'text-[#F4F3EF]/70'
             }`}
           >
-            {location.pathname === '/track' && (
+            {location.pathname.startsWith('/track') && (
               <span className="absolute top-0 h-[1.5px] w-7 bg-[#D4B675]" />
             )}
             <Package size={18} strokeWidth={1.25} />

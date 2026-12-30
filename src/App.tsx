@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { BullionProvider, useBullion } from './hooks/useLiveGoldRate.js';
+import { OrderProvider } from './context/OrderContext.jsx';
 import { SilkBackdrop } from './components/SilkBackdrop';
 import { SplashScreen } from './components/SplashScreen';
 import { TopRateBar } from './components/TopRateBar';
@@ -11,6 +12,8 @@ import { CartDrawer, SearchOverlay } from './components/Overlays';
 import { ToastNoticeBanner } from './components/Toast';
 import { RatesPage } from './pages/RatesPage';
 import { CoinDetailPage } from './pages/CoinDetailPage';
+import { CheckoutPage } from './pages/CheckoutPage';
+import { TrackOrderPage } from './pages/TrackOrderPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
 const SPLASH_SESSION_KEY = 'nakoda_splash_seen';
@@ -107,8 +110,9 @@ function AppShell() {
         />
         <Route path="/rates" element={<RatesPage />} />
         <Route path="/coins/:id" element={<CoinDetailPage onOpenCart={() => setCartOpen(true)} />} />
-        <Route path="/checkout" element={<PlaceholderPage variant="checkout" />} />
-        <Route path="/track" element={<PlaceholderPage variant="track" />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/track" element={<TrackOrderPage />} />
+        <Route path="/track/:orderId" element={<TrackOrderPage />} />
         <Route path="/admin" element={<PlaceholderPage variant="admin" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
@@ -123,7 +127,9 @@ function AppShell() {
 export default function App() {
   return (
     <BullionProvider>
-      <AppShell />
+      <OrderProvider>
+        <AppShell />
+      </OrderProvider>
     </BullionProvider>
   );
 }

@@ -18,7 +18,7 @@ export function ToastNoticeBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.26, ease: EASE_OUT_LUXE }}
-          className="fixed left-1/2 top-16 z-[90] flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center gap-3 rounded-[2px] border border-white/20 bg-[#0B3238]/95 px-4 py-3 backdrop-blur-md lg:bottom-8 lg:left-8 lg:right-auto lg:top-auto lg:translate-x-0"
+          className="fixed left-1/2 top-2.5 z-[90] flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center gap-3 rounded-[2px] border border-white/20 bg-[#0B3238]/95 px-4 py-2.5 backdrop-blur-md lg:bottom-8 lg:left-8 lg:right-auto lg:top-auto lg:translate-x-0"
         >
           <Check size={15} strokeWidth={1.25} className="shrink-0 text-[#D4B675]" />
           <p className="flex-1 text-[12.5px] font-normal text-[#F4F3EF]">{toast.message}</p>
