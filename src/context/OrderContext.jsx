@@ -461,37 +461,53 @@ export function OrderProvider({ children }) {
   const addComplaint = useCallback(
     (entry) => {
       const now = new Date().toISOString();
+      let maxNum = 1041;
+      for (const item of storeRef.current.complaints) {
+        const m = String(item.id).match(/(\d+)$/);
+        if (m && Number(m[1]) > maxNum) maxNum = Number(m[1]);
+      }
       const record = {
-        id: `CMP-${Date.now().toString().slice(-5)}`,
+        id: `CMP-${maxNum + 1}`,
         createdAt: now,
         status: 'Open',
         ...entry,
       };
-      commitStore((prev) => ({
-        ...prev,
-        complaints: [record, ...prev.complaints],
-      }));
+      const nextStore = {
+        ...storeRef.current,
+        complaints: [record, ...storeRef.current.complaints],
+      };
+      storeRef.current = nextStore;
+      setStore(nextStore);
+      persistStore(nextStore);
       return record;
     },
-    [commitStore],
+    [],
   );
 
   const addInquiry = useCallback(
     (entry) => {
       const now = new Date().toISOString();
+      let maxNum = 500;
+      for (const item of storeRef.current.inquiries) {
+        const m = String(item.id).match(/(\d+)$/);
+        if (m && Number(m[1]) > maxNum) maxNum = Number(m[1]);
+      }
       const record = {
-        id: `INQ-${Date.now().toString().slice(-5)}`,
+        id: `INQ-${maxNum + 1}`,
         createdAt: now,
         status: 'New',
         ...entry,
       };
-      commitStore((prev) => ({
-        ...prev,
-        inquiries: [record, ...prev.inquiries],
-      }));
+      const nextStore = {
+        ...storeRef.current,
+        inquiries: [record, ...storeRef.current.inquiries],
+      };
+      storeRef.current = nextStore;
+      setStore(nextStore);
+      persistStore(nextStore);
       return record;
     },
-    [commitStore],
+    [],
   );
 
   const getOrderById = useCallback(

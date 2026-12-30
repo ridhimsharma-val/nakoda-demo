@@ -47,9 +47,11 @@ export interface JewelleryPiece {
   id: string;
   code: string;
   title: string;
-  subtitle: string;
-  purity: string;
+  netWeight: string;
   weightLabel: string;
+  purity: string;
+  subtitle: string;
+  details: string;
   image: string;
 }
 
@@ -196,67 +198,88 @@ export const BULLION_PRODUCTS: BullionProduct[] = [
 
 export const FINE_JEWELLERY_LOOKBOOK: JewelleryPiece[] = [
   {
-    id: 'ms-01',
+    id: 'jw-1',
     code: 'NB-MS-01',
-    title: 'Kala Moti Orb Mangalsutra',
-    subtitle: 'Bar-link chain with sculpted gold orb',
-    purity: '22K BIS 916',
-    weightLabel: 'Approx. 8.4g',
-    image: '/assets/mangalsutra-01.jpg',
+    title: 'Sculpted Gold Bead Mangalsutra',
+    netWeight: '10.000g',
+    weightLabel: 'Net Wt: 10.000g',
+    purity: '22K Hallmarked',
+    subtitle: 'Architectural bar-link chain with sculpted gold orb pendant',
+    details:
+      'Hand-finished in 22K BIS 916 hallmarked gold featuring geometric bar links interspersed with black onyx beads and a finely pierced gold orb centerpiece.',
+    image: '/assets/jewellery-1.png',
   },
   {
-    id: 'ms-02',
+    id: 'jw-2',
     code: 'NB-MS-02',
-    title: 'Surya Medallion Mangalsutra',
-    subtitle: 'Floral motif disc with beaded drop',
-    purity: '22K BIS 916',
-    weightLabel: 'Approx. 9.2g',
-    image: '/assets/mangalsutra-02.jpg',
+    title: 'Floral Medallion Drop Mangalsutra',
+    netWeight: '6.170g',
+    weightLabel: 'Net Wt: 6.170g',
+    purity: '22K Hallmarked',
+    subtitle: 'Pressed floral disc with delicate black-bead cluster drop',
+    details:
+      'Lightweight ceremonial silhouette crafted in 22K BIS 916 gold with a sunburst medallion motif and balanced triple-bead drop for everyday and festive styling.',
+    image: '/assets/jewellery-2.png',
   },
   {
-    id: 'ms-03',
+    id: 'jw-3',
     code: 'NB-MS-03',
-    title: 'Twin Tassel Mangalsutra',
-    subtitle: 'Minimal everyday double-drop silhouette',
-    purity: '22K BIS 916',
-    weightLabel: 'Approx. 6.8g',
-    image: '/assets/mangalsutra-03.jpg',
+    title: 'Dual-Tone Swirl Pendant Mangalsutra',
+    netWeight: '10.000g',
+    weightLabel: 'Net Wt: 10.000g',
+    purity: '22K Hallmarked',
+    subtitle: 'Interlocking swirl knot pendant accented with subtle rhodium sheen',
+    details:
+      'Statement 10.000g heirloom edition cast in 22K BIS 916 gold combining warm satin links with a refined dual-tone interlocking swirl centerpiece.',
+    image: '/assets/jewellery-3.png',
   },
   {
-    id: 'ms-04',
+    id: 'jw-4',
     code: 'NB-MS-04',
-    title: 'Ekam Solitaire Bead Mangalsutra',
-    subtitle: 'Single burnished gold sphere centerpiece',
-    purity: '22K BIS 916',
-    weightLabel: 'Approx. 5.5g',
-    image: '/assets/mangalsutra-04.jpg',
+    title: 'Twin-Tassel Heritage Mangalsutra',
+    netWeight: '5.930g',
+    weightLabel: 'Net Wt: 5.930g',
+    purity: '22K Hallmarked',
+    subtitle: 'Graceful double-chain drop terminating in twin black beads',
+    details:
+      'Heritage everyday mangalsutra in 22K BIS 916 gold featuring fluid twin-tassel chains designed to rest delicately along the collarbone.',
+    image: '/assets/jewellery-4.png',
   },
   {
-    id: 'ms-05',
+    id: 'jw-5',
     code: 'NB-MS-05',
-    title: 'Kanika Gold-Bead Mangalsutra',
-    subtitle: 'Graduated gold beads with ornate drop',
-    purity: '22K BIS 916',
-    weightLabel: 'Approx. 11.4g',
-    image: '/assets/mangalsutra-05.jpg',
+    title: 'Filigree Bead Drop Mangalsutra',
+    netWeight: '7.010g',
+    weightLabel: 'Net Wt: 7.010g',
+    purity: '22K Hallmarked',
+    subtitle: 'Carved filigree sphere with triple-strand beaded drop',
+    details:
+      'Intricately textured 22K BIS 916 gold filigree bead suspended on fine black-bead spacing with an articulated triple-strand drop.',
+    image: '/assets/jewellery-5.png',
   },
   {
-    id: 'ms-06',
+    id: 'jw-6',
     code: 'NB-MS-06',
-    title: 'Bandhan Knot Mangalsutra',
-    subtitle: 'Two-tone interlocking pendant on bar chain',
-    purity: '22K BIS 916',
-    weightLabel: 'Approx. 7.9g',
-    image: '/assets/mangalsutra-06.jpg',
+    title: 'Minimalist Daily-Wear Mangalsutra',
+    netWeight: '4.270g',
+    weightLabel: 'Net Wt: 4.270g',
+    purity: '22K Hallmarked',
+    subtitle: 'Single burnished gold sphere centerpiece for effortless wear',
+    details:
+      'Feather-light 4.270g modern silhouette in 22K BIS 916 gold anchored by a solitary mirror-polished sphere, ideal for daily office and contemporary wear.',
+    image: '/assets/jewellery-6.png',
   },
   {
-    id: 'ms-07',
+    id: 'jw-7',
     code: 'NB-MS-07',
-    title: 'Nakshatra Drop Mangalsutra',
-    subtitle: 'Filigree sphere with triple-strand drop',
-    purity: '22K BIS 916',
-    weightLabel: 'Approx. 7.6g',
-    image: '/assets/mangalsutra-07.jpg',
+    title: 'Teardrop Loop Tassel Mangalsutra',
+    netWeight: '7.010g',
+    weightLabel: 'Net Wt: 7.010g',
+    purity: '22K Hallmarked',
+    subtitle: 'Graduated gold beads meeting an ornate teardrop tassel drop',
+    details:
+      'Refined graduated-bead collar crafted in 22K BIS 916 gold culminating in a sculptural teardrop loop and traditional bell tassel finish.',
+    image: '/assets/jewellery-7.png',
   },
 ];
 

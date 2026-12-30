@@ -64,6 +64,7 @@ export interface ComplaintRecord {
   createdAt: string;
   status: string;
   orderId?: string;
+  category?: string;
   name?: string;
   phone?: string;
   message: string;
@@ -76,6 +77,8 @@ export interface InquiryRecord {
   name?: string;
   phone?: string;
   pieceCode?: string;
+  pieceTitle?: string;
+  netWeight?: string;
   message: string;
 }
 
