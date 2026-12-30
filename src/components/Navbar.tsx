@@ -65,18 +65,18 @@ export function Navbar({ cartCount, activeSection, onOpenSearch, onOpenCart }: N
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-white/[0.14] bg-[#07262B]/72 backdrop-blur-md">
-        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:h-[76px] lg:px-10">
-          {/* Left: Official monogram + Bodoni Moda wordmark (no box, border, or pill) */}
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 lg:px-10">
+          {/* Left: Official SNG emblem + Bodoni Moda wordmark (no box, border, or pill) */}
           <button
             type="button"
             onClick={handleHomeNav}
-            className="flex shrink-0 cursor-pointer items-center gap-2 text-left focus:outline-none focus-visible:opacity-80 sm:gap-3"
+            className="flex shrink-0 cursor-pointer items-center gap-2.5 text-left focus:outline-none focus-visible:opacity-80 sm:gap-3"
           >
             <img
               src="/assets/store-logo.png"
               alt="Nakoda Coins emblem"
               draggable={false}
-              className="h-9 w-auto shrink-0 object-contain md:h-11"
+              className="h-8 w-auto shrink-0 object-contain md:h-9"
             />
             <span className="flex flex-col items-start">
               <span className="font-display whitespace-nowrap text-[13px] font-medium leading-none tracking-[0.1em] text-[#D4B675] sm:text-[18px] sm:tracking-[0.14em]">

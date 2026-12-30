@@ -73,11 +73,11 @@ export function ExploreCollectionSection() {
   return (
     <section
       id="lookbook"
-      className="scroll-mt-24 border-t border-white/[0.14] py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-24 border-t border-white/[0.14] pb-20 sm:pb-24 lg:pb-28"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        {/* Heading */}
-        <div className="flex flex-col justify-between gap-4 border-b border-white/[0.14] pb-8 md:flex-row md:items-end">
+        {/* Heading — pt-16 pb-10 breathing room above Row 1 */}
+        <div className="flex flex-col justify-between gap-4 border-b border-white/[0.14] pb-10 pt-16 md:flex-row md:items-end">
           <div>
             <p className="eyebrow font-medium text-[#D4B675]">
               SIGNATURE STORE JEWELLERY · VIEWING &amp; INQUIRIES ONLY · NO ONLINE PURCHASE
@@ -93,8 +93,8 @@ export function ExploreCollectionSection() {
           </p>
         </div>
 
-        {/* Refined editorial gallery grid (2 col mobile, 3-4 col desktop) — translucent frosted framing */}
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+        {/* 4-column desktop grid with natural row rhythm & items-start */}
+        <div className="mt-10 grid grid-cols-1 items-start gap-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {FINE_JEWELLERY_LOOKBOOK.map((piece) => (
             <article
               key={piece.id}
@@ -103,30 +103,30 @@ export function ExploreCollectionSection() {
               <button
                 type="button"
                 onClick={() => setSelectedPiece(piece)}
-                className="flex h-full cursor-pointer flex-col justify-between text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675]"
+                className="flex w-full cursor-pointer flex-col text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4B675]"
               >
-                <div>
-                  <div className="aspect-[3/4] w-full overflow-hidden rounded-[4px] bg-[#07262B]">
-                    <img
-                      src={piece.image}
-                      alt={`${piece.title} — ${piece.weightLabel} · ${piece.purity}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                    />
-                  </div>
-
-                  <div className="mt-3.5">
-                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 font-sans text-[10px] uppercase tracking-[0.12em] text-[#F4F3EF]/60 sm:text-[10.5px]">
-                      <span className="tabular-nums">Net Wt: {piece.netWeight}</span>
-                      <span>{piece.purity}</span>
-                    </div>
-                    <h3 className="mt-1.5 min-h-[2.25rem] font-sans text-[15.5px] font-medium leading-snug text-white transition-colors group-hover:text-[#D4B675] sm:text-[16.5px]">
-                      {piece.title}
-                    </h3>
-                  </div>
+                <div className="mb-3.5 aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-[#07262B]">
+                  <img
+                    src={piece.image}
+                    alt={`${piece.title} — ${piece.weightLabel} · ${piece.purity}`}
+                    loading="lazy"
+                    className="h-full w-full scale-[1.12] object-cover object-[45%_42%] transition-transform duration-700 ease-out group-hover:scale-[1.16]"
+                  />
                 </div>
 
-                <span className="mt-3 inline-flex items-center gap-1.5 border-t border-white/10 pt-3 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[#F4F3EF]/72 transition-colors group-hover:text-[#D4B675]">
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-sans text-[10px] uppercase tracking-[0.12em] text-[#F4F3EF]/62">
+                  <span className="tabular-nums">NET WT: {piece.netWeight}</span>
+                  <span aria-hidden="true" className="text-white/30">
+                    ·
+                  </span>
+                  <span>{piece.purity}</span>
+                </div>
+
+                <h3 className="font-display mt-1 text-lg font-normal leading-snug text-white transition-colors group-hover:text-[#D4B675]">
+                  {piece.title}
+                </h3>
+
+                <span className="mt-3 inline-flex items-center gap-1.5 border-t border-white/10 pt-2.5 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[#F4F3EF]/75 transition-colors group-hover:text-[#D4B675]">
                   <span>VIEW &amp; INQUIRE</span>
                   <ArrowRight size={12} strokeWidth={1.25} />
                 </span>
@@ -134,11 +134,11 @@ export function ExploreCollectionSection() {
             </article>
           ))}
 
-          {/* Matching 8th frosted-teal showroom viewing card */}
-          <div className="col-span-2 flex flex-col justify-between rounded-md border border-white/12 bg-[#09292E]/45 p-6 backdrop-blur-sm lg:col-span-1">
+          {/* Matching 8th frosted-teal showroom viewing card aligned to Row 2 height */}
+          <div className="flex min-h-[420px] flex-col justify-between self-stretch rounded-md border border-white/12 bg-[#09292E]/45 p-6 backdrop-blur-sm">
             <div>
               <p className="eyebrow text-[#D4B675]">SHOWROOM VIEWING</p>
-              <h3 className="font-sans mt-4 text-[20px] font-semibold leading-snug text-white">
+              <h3 className="font-display mt-4 text-2xl font-normal leading-snug text-white">
                 Private Appointments &amp; Custom Weights
               </h3>
               <p className="mt-3 font-sans text-[13.5px] font-light leading-relaxed text-[#F4F3EF]/74">
